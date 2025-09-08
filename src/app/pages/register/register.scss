@@ -1,0 +1,556 @@
+// Modern Registration Page Styles
+.auth-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.05"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="20" cy="80" r="0.8" fill="white" opacity="0.08"/><circle cx="90" cy="40" r="1.2" fill="white" opacity="0.06"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: flex-start;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+}
+
+// Welcome Card (Left Side)
+.auth-info {
+  position: sticky;
+  top: 2rem;
+
+  .welcome-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    color: white;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+    }
+
+    .welcome-content {
+      text-align: center;
+
+      .welcome-icon {
+        width: 90px;
+        height: 90px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        backdrop-filter: blur(10px);
+
+        mat-icon {
+          font-size: 3rem;
+          width: 3rem;
+          height: 3rem;
+          color: white;
+        }
+      }
+
+      h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        background: linear-gradient(45deg, #fff, #e0e7ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+      }
+    }
+
+    .auth-benefits {
+      .benefit {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.15);
+          transform: translateX(5px);
+        }
+
+        mat-icon {
+          color: #10b981;
+          font-size: 1.5rem;
+          width: 1.5rem;
+          height: 1.5rem;
+          flex-shrink: 0;
+        }
+
+        span {
+          font-size: 1rem;
+          opacity: 0.95;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 968px) {
+    position: static;
+  }
+}
+
+// Registration Form (Right Side)
+.auth-form-container {
+  .auth-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.15);
+    }
+
+    .auth-header {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      padding: 2.5rem 2rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #1e293b, #334155);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      p {
+        color: #64748b;
+        font-size: 1rem;
+        margin: 0;
+      }
+    }
+
+    mat-card-content {
+      padding: 2.5rem 2rem;
+    }
+  }
+}
+
+.auth-form {
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    &.full-width {
+      grid-column: 1 / -1;
+    }
+
+    mat-form-field {
+      width: 100%;
+      
+      .mat-mdc-form-field-flex {
+        background: #f8fafc;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        min-height: 56px;
+        
+        &:hover {
+          background: #f1f5f9;
+          border-color: #e2e8f0;
+        }
+        
+        &:focus-within {
+          background: white;
+          border-color: #3b82f6;
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+      }
+
+      .mat-mdc-form-field-icon-prefix mat-icon {
+        color: #64748b;
+        margin-right: 0.75rem;
+        font-size: 1.25rem;
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      .mat-mdc-input-element {
+        padding: 1rem 0.75rem;
+        font-size: 1rem;
+        color: #1e293b;
+      }
+
+      .mat-mdc-form-field-label {
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .password-toggle {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #64748b;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #f1f5f9;
+          color: #3b82f6;
+        }
+
+        mat-icon {
+          font-size: 1.2rem;
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+      }
+    }
+
+    // Select field special styling
+    mat-select {
+      .mat-mdc-select-trigger {
+        background: #f8fafc;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+        min-height: 56px;
+
+        &:hover {
+          background: #f1f5f9;
+          border-color: #e2e8f0;
+        }
+      }
+
+      &.mat-focused .mat-mdc-select-trigger {
+        background: white;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+    }
+  }
+
+  .form-terms {
+    margin: 2rem 0;
+    
+    mat-checkbox {
+      align-items: flex-start;
+      
+      .mat-mdc-checkbox-label {
+        line-height: 1.5;
+        font-size: 0.95rem;
+        color: #64748b;
+        
+        a {
+          color: #3b82f6;
+          text-decoration: none;
+          font-weight: 500;
+          
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .mdc-checkbox {
+        --mdc-checkbox-selected-checkmark-color: white;
+        --mdc-checkbox-selected-focus-icon-color: #3b82f6;
+        --mdc-checkbox-selected-hover-icon-color: #3b82f6;
+        --mdc-checkbox-selected-icon-color: #3b82f6;
+        --mdc-checkbox-selected-pressed-icon-color: #3b82f6;
+        margin-top: 2px;
+      }
+    }
+  }
+
+  .register-button {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+
+    &:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    mat-icon {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+.auth-divider {
+  text-align: center;
+  margin: 2rem 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e2e8f0;
+  }
+
+  span {
+    background: white;
+    padding: 0 1rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.social-auth {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  .social-button {
+    flex: 1;
+    padding: 0.875rem;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    color: #374151;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    &:hover {
+      border-color: #d1d5db;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.google:hover {
+      border-color: #4285f4;
+      color: #4285f4;
+    }
+
+    &.facebook:hover {
+      border-color: #1877f2;
+      color: #1877f2;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+.auth-footer {
+  background: #f8fafc;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.95rem;
+  }
+
+  .auth-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: #2563eb;
+      transform: translateX(2px);
+    }
+
+    mat-icon {
+      font-size: 1rem;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}
+
+// Mobile Responsiveness
+@media (max-width: 968px) {
+  .auth-section {
+    padding: 1rem 0;
+  }
+
+  .auth-info .welcome-card {
+    padding: 2rem;
+
+    .welcome-content h2 {
+      font-size: 1.75rem;
+    }
+
+    .welcome-content p {
+      font-size: 1rem;
+    }
+  }
+
+  .auth-form-container .auth-card {
+    .auth-header {
+      padding: 2rem 1.5rem 1.5rem;
+
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+
+    mat-card-content {
+      padding: 2rem 1.5rem;
+    }
+  }
+
+  .auth-footer {
+    padding: 1.5rem;
+  }
+
+  .social-auth {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-info .welcome-card {
+    padding: 1.5rem;
+  }
+
+  .auth-form-container .auth-card {
+    mat-card-content {
+      padding: 1.5rem;
+    }
+  }
+}
+
+// Animation for form elements
+.form-group {
+  animation: slideInUp 0.6s ease;
+  animation-fill-mode: both;
+
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.15s; }
+  &:nth-child(3) { animation-delay: 0.2s; }
+  &:nth-child(4) { animation-delay: 0.25s; }
+  &:nth-child(5) { animation-delay: 0.3s; }
+  &:nth-child(6) { animation-delay: 0.35s; }
+}
+
+.form-terms {
+  animation: slideInUp 0.6s ease;
+  animation-delay: 0.4s;
+  animation-fill-mode: both;
+}
+
+.register-button {
+  animation: slideInUp 0.6s ease;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
